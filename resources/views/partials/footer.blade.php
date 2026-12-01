@@ -87,12 +87,6 @@
                     RynexFix Appliance Repair · Serving {{ $localSettings->area_name }} ·
                     <a href="tel:{{ \App\Support\LocalSeo::e164($generalSettings->phone_primary) }}">{{ \App\Support\LocalSeo::phoneDisplay($generalSettings->phone_primary) }}</a> ·
                     {{ $localSettings->hours_display }}
-                    <span class="footer-nap-links">
-                        <a href="{{ $localSettings->google_maps_url }}" target="_blank" rel="noopener">Google reviews</a>
-                        @if (filled($generalSettings->social_instagram) && $generalSettings->social_instagram !== '#')<a href="{{ $generalSettings->social_instagram }}" target="_blank" rel="noopener">Instagram</a>@endif
-                        @if (filled($generalSettings->social_facebook) && $generalSettings->social_facebook !== '#')<a href="{{ $generalSettings->social_facebook }}" target="_blank" rel="noopener">Facebook</a>@endif
-                        @if (filled($generalSettings->social_yelp) && $generalSettings->social_yelp !== '#')<a href="{{ $generalSettings->social_yelp }}" target="_blank" rel="noopener">Yelp</a>@endif
-                    </span>
                 </div>
                 <div class="footer-copyright">
                     <div class="footer-copyright-text">

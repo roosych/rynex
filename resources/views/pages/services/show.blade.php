@@ -86,7 +86,9 @@
                 <div class="col-lg-8 order-1 order-lg-2">
                     <div class="service-single-content">
 
-                        @include('partials.cta-bar', ['ctaText' => 'Need ' . strtolower($service->title) . ' today? Call or text — same-day visits are often available.'])
+                        <div class="d-lg-none">
+                            @include('partials.cta-bar', ['ctaTitle' => 'Need ' . strtolower($service->title) . ' today?', 'ctaText' => 'Same-day visits are often available.'])
+                        </div>
 
                         <div class="service-feature-image">
                             <figure class="image-anime reveal">
@@ -107,7 +109,6 @@
                                 @foreach ($relatedServices as $rel)
                                 <li><a href="{{ route('services.show', $rel->slug) }}">{{ $rel->title }}</a></li>
                                 @endforeach
-                                <li><a href="{{ route('booking') }}">Book a repair online</a></li>
                             </ul>
                         </div>
                         @endif
@@ -129,7 +130,7 @@
                         ])
 
                         <div class="seo-block">
-                            @include('partials.cta-bar', ['ctaText' => 'Ready to get it fixed? Call or text ' . LocalSeo::phoneDisplay($generalSettings->phone_primary) . ' or book online.'])
+                            @include('partials.cta-bar', ['ctaTitle' => 'Ready to get your ' . strtolower(\Illuminate\Support\Str::before($service->title, ' Repair')) . ' fixed?', 'ctaText' => 'Call ' . LocalSeo::phoneDisplay($generalSettings->phone_primary) . ' or book online — ' . $localSettings->hours_display . '.'])
                         </div>
                     </div>
                 </div>
@@ -137,6 +138,8 @@
             </div>
         </div>
     </div>
+
+    @include('partials.google-reviews')
 
     @include('partials.trusted-brands')
 

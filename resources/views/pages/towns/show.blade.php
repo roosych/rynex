@@ -48,43 +48,52 @@
     <div class="page-service-single">
         <div class="container">
             <div class="row">
-                <div class="col-lg-8">
-                    <div class="service-single-content">
 
-                        @include('partials.cta-bar', ['ctaText' => 'Appliance trouble in ' . $town->name . '? Call or text — same-day visits are often available.'])
-
-                        <div class="service-entry seo-longform">
-                            {!! ContentRenderer::render($town->content) !!}
+                {{-- Sidebar (same as service pages) --}}
+                <div class="col-lg-4 order-2 order-lg-1">
+                    <div class="page-single-sidebar">
+                        <div class="page-catagery-list wow fadeInUp" style="text-align:center;">
+                            <h2>Need Help Now?</h2>
+                            <p style="margin-bottom:20px;">Call or text for appliance repair in {{ $town->name }} — {{ $localSettings->hours_display }}.</p>
+                            <a href="tel:{{ LocalSeo::e164($generalSettings->phone_primary) }}" class="btn-default">
+                                <span>Call {{ LocalSeo::phoneDisplay($generalSettings->phone_primary) }}</span>
+                            </a>
                         </div>
-
-                        <div class="seo-block">
-                            <h2>Appliances We Repair in {{ $town->name }}</h2>
-                            <ul class="seo-link-list">
+                        <div class="page-catagery-list wow fadeInUp">
+                            <h2>Our Services</h2>
+                            <ul>
                                 @foreach ($services as $s)
                                 <li><a href="{{ route('services.show', $s->slug) }}">{{ $s->title }}</a></li>
                                 @endforeach
                             </ul>
                         </div>
+                    </div>
+                </div>
 
+                <div class="col-lg-8 order-1 order-lg-2">
+                    <div class="service-single-content">
+
+                        <div class="d-lg-none">
+                            @include('partials.cta-bar', ['ctaTitle' => 'Appliance trouble in ' . $town->name . '?', 'ctaText' => 'Same-day visits are often available.'])
+                        </div>
+
+                        <div class="service-entry seo-longform">
+                            {!! ContentRenderer::render($town->content) !!}
+                        </div>
+
+                        @if (filled($town->recent_jobs))
                         <div class="seo-block">
                             <h2>Recent Jobs in {{ $town->name }}</h2>
-                            @if (filled($town->recent_jobs))
-                                <div class="service-entry seo-longform">{!! ContentRenderer::render($town->recent_jobs) !!}</div>
-                            @else
-                                {!! ContentRenderer::todo('TODO: Recent jobs in ' . $town->name . ' — add 2–3 real completed jobs (appliance, brand, problem, fix) in Admin → Town Pages. Never invent jobs.') !!}
-                            @endif
+                            <div class="service-entry seo-longform">{!! ContentRenderer::render($town->recent_jobs) !!}</div>
                         </div>
+                        @endif
 
+                        @if (filled($town->reviews))
                         <div class="seo-block">
                             <h2>Reviews from {{ $town->name }} Customers</h2>
-                            @if (filled($town->reviews))
-                                <div class="service-entry seo-longform">{!! ContentRenderer::render($town->reviews) !!}</div>
-                            @else
-                                {!! ContentRenderer::todo('TODO: Reviews from ' . $town->name . ' customers — paste real Google reviews (with the customer\'s permission) in Admin → Town Pages.') !!}
-                            @endif
-                            <p>We're rated {{ $localSettings->google_rating }} from {{ $localSettings->google_review_count }} reviews on Google.
-                                <a href="{{ $localSettings->google_maps_url }}" target="_blank" rel="noopener">Read them on Google Maps →</a></p>
+                            <div class="service-entry seo-longform">{!! ContentRenderer::render($town->reviews) !!}</div>
                         </div>
+                        @endif
 
                         @if ($nearby->isNotEmpty())
                         <div class="seo-block">
@@ -99,25 +108,16 @@
                         @endif
 
                         <div class="seo-block">
-                            @include('partials.cta-bar', ['ctaText' => 'Book appliance repair in ' . $town->name . ' — call or text ' . LocalSeo::phoneDisplay($generalSettings->phone_primary) . ', ' . $localSettings->hours_display . '.'])
+                            @include('partials.cta-bar', ['ctaTitle' => 'Book appliance repair in ' . $town->name, 'ctaText' => 'Call ' . LocalSeo::phoneDisplay($generalSettings->phone_primary) . ' or book online — ' . $localSettings->hours_display . '.'])
                         </div>
                     </div>
                 </div>
 
-                <div class="col-lg-4">
-                    <div class="page-single-sidebar">
-                        <div class="page-catagery-list wow fadeInUp" style="text-align:center;">
-                            <h2>Call or Text</h2>
-                            <p style="margin-bottom:20px;">{{ $localSettings->hours_display }}. Based in {{ $localSettings->base_city }}, serving {{ $town->name }} and nearby towns.</p>
-                            <a href="tel:{{ LocalSeo::e164($generalSettings->phone_primary) }}" class="btn-default">
-                                <span>Call {{ LocalSeo::phoneDisplay($generalSettings->phone_primary) }}</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
+
+    @include('partials.google-reviews')
 
     @include('partials.ticker')
 

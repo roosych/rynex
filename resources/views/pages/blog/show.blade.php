@@ -106,14 +106,14 @@
                         <h2>Related Repair Services</h2>
                         <ul class="seo-link-list">
                             @foreach ($relatedServices as $rs)
-                            <li><a href="{{ route('services.show', $rs->slug) }}">{{ $rs->title }} in {{ $localSettings->base_city }}</a></li>
+                            <li><a href="{{ route('services.show', $rs->slug) }}">{{ $rs->title }}</a></li>
                             @endforeach
                         </ul>
                     </div>
                     @endif
 
                     <div class="seo-block">
-                        @include('partials.cta-bar', ['ctaText' => 'Live in ' . $localSettings->base_city . ' or a nearby suburb? Our technicians can take a look — call or text ' . \App\Support\LocalSeo::phoneDisplay($generalSettings->phone_primary) . '.'])
+                        @include('partials.cta-bar', ['ctaTitle' => 'Need a technician in ' . $localSettings->base_city . ' or nearby?', 'ctaText' => 'Our technicians can take a look — ' . $localSettings->hours_display . '.'])
                     </div>
                 </div>
             </div>

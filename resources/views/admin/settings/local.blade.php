@@ -92,7 +92,7 @@
                         <label class="admin-form-label">Warranty</label>
                         <input type="text" name="warranty" class="form-control" value="{{ old('warranty', $settings->warranty) }}" placeholder="напр. 90-day parts and labor">
                     </div>
-                    <div class="admin-form-hint">Подставляются в тексты услуг через шорткоды <code>[fee_note]</code> и <code>[warranty_note]</code>. Пока поле пустое — посетители ничего не видят, а админ видит жёлтую плашку TODO.</div>
+                    <div class="admin-form-hint">Подставляются в тексты услуг через шорткоды <code>[fee_note]</code> и <code>[warranty_note]</code>. Пока поле пустое — предложение просто не выводится.</div>
                 </div>
             </div>
         </div>

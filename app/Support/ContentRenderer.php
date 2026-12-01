@@ -9,19 +9,19 @@ use DOMXPath;
 /**
  * Renders admin-managed HTML (services, posts, towns):
  *
- *  - [fee_note]                → sentence with the diagnostic fee from Local SEO settings
- *  - [warranty_note]           → sentence with the warranty from Local SEO settings
- *  - [photo alt="..."]         → placeholder for a real job photo (until replaced in admin)
- *
- * While a value is missing, admins / local dev see a yellow "TODO:" box and public
- * visitors see nothing, so placeholders never reach Google.
+ *  - [fee_note]       → sentence with the diagnostic fee from Local SEO settings (nothing while empty)
+ *  - [warranty_note]  → sentence with the warranty from Local SEO settings (nothing while empty)
+ *  - [photo ...]      → legacy placeholder, always removed
  *
  * FAQ blocks are written in the content as
  *   <div class="faq-item"><h3>Question?</h3><p>Answer…</p></div>
- * and extracted for FAQPage JSON-LD — so the schema always matches the visible Q&A.
+ * They are shown in the theme's FAQ accordion and extracted for FAQPage JSON-LD,
+ * so the schema always matches the visible Q&A.
  */
 class ContentRenderer
 {
+    private static int $accordionCount = 0;
+
     public static function render(?string $html): string
     {
         $html  = (string) $html;
@@ -29,29 +29,46 @@ class ContentRenderer
 
         $html = str_replace('[fee_note]', filled($local->diagnostic_fee)
             ? e('The diagnostic visit is ' . $local->diagnostic_fee . ' — you get the exact repair price before any work begins.')
-            : self::todo('TODO: diagnostic fee — set it in Admin → Settings → Local SEO.'), $html);
+            : '', $html);
 
         $html = str_replace('[warranty_note]', filled($local->warranty)
             ? e('Every repair is covered by our ' . $local->warranty . ' warranty.')
-            : self::todo('TODO: warranty terms — set them in Admin → Settings → Local SEO.'), $html);
+            : '', $html);
 
-        $html = preg_replace_callback('/\[photo\s+alt="([^"]*)"\s*\]/u', function ($m) {
-            return self::todo('TODO: add real photo/video — suggested alt text: “' . html_entity_decode($m[1]) . '”');
-        }, $html);
+        $html = preg_replace('/\[photo\b[^\]]*\]/u', '', $html);
 
         // TinyMCE may wrap a shortcode in its own paragraph; drop paragraphs left empty.
-        $html = preg_replace('#<p>\s*</p>#', '', $html);
+        $html = preg_replace('#<p>(\s|&nbsp;)*</p>#', '', $html);
 
-        return $html;
+        return self::faqAccordion($html);
     }
 
-    public static function todo(string $text): string
+    /** Turns each run of consecutive .faq-item blocks into the theme's Bootstrap accordion. */
+    private static function faqAccordion(string $html): string
     {
-        if (! LocalSettings::showTodos()) {
-            return '';
-        }
+        $item = '<div class="faq-item">\s*<h[34][^>]*>(.*?)</h[34]>(.*?)</div>';
 
-        return '<div class="seo-todo" role="note">' . e($text) . '</div>';
+        return preg_replace_callback('#(?:' . $item . '\s*)+#s', function ($run) use ($item) {
+            $id = 'contentFaq' . (++self::$accordionCount);
+            preg_match_all('#' . $item . '#s', $run[0], $items, PREG_SET_ORDER);
+
+            $out = '<div class="faq-accordion page-faq-accordion seo-faq" id="' . $id . '">';
+            foreach ($items as $i => [, $question, $answer]) {
+                $open = $i === 0;
+                $hid  = $id . 'H' . $i;
+                $cid  = $id . 'C' . $i;
+                $out .= '<div class="accordion-item">'
+                    . '<h3 class="accordion-header" id="' . $hid . '">'
+                    . '<button class="accordion-button' . ($open ? '' : ' collapsed') . '" type="button" data-bs-toggle="collapse"'
+                    . ' data-bs-target="#' . $cid . '" aria-expanded="' . ($open ? 'true' : 'false') . '" aria-controls="' . $cid . '">'
+                    . trim($question) . '</button></h3>'
+                    . '<div id="' . $cid . '" class="accordion-collapse collapse' . ($open ? ' show' : '') . '"'
+                    . ' aria-labelledby="' . $hid . '" data-bs-parent="#' . $id . '">'
+                    . '<div class="accordion-body">' . trim($answer) . '</div></div></div>';
+            }
+
+            return $out . '</div>';
+        }, $html);
     }
 
     /** @return list<array{question:string, answer:string}> */

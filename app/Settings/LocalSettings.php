@@ -40,10 +40,10 @@ class LocalSettings extends Settings
 
     public string $google_review_count;
 
-    /** e.g. "$89". Empty → a TODO marker is shown to admins, nothing to visitors. */
+    /** e.g. "$89". Empty → the sentence is simply left out. */
     public string $diagnostic_fee;
 
-    /** e.g. "90-day parts and labor". Empty → TODO marker for admins, nothing to visitors. */
+    /** e.g. "90-day parts and labor". Empty → the sentence is simply left out. */
     public string $warranty;
 
     public static function group(): string
@@ -71,11 +71,5 @@ class LocalSettings extends Settings
     public static function townSlug(string $town): string
     {
         return Str::slug($town);
-    }
-
-    /** True when admins/local dev should see TODO placeholders. Visitors in production never do. */
-    public static function showTodos(): bool
-    {
-        return app()->isLocal() || auth()->check();
     }
 }

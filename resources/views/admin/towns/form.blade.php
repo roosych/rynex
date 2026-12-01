@@ -63,7 +63,7 @@
                     <div class="mb-4">
                         <label class="admin-form-label" for="reviews">Reviews from customers in this town <span style="font-weight:400;color:#b45309;">(только реальные отзывы, с разрешения)</span></label>
                         <textarea id="reviews" name="reviews" class="form-control tinymce" rows="8">{{ old('reviews', $town->reviews) }}</textarea>
-                        <div class="admin-form-hint">Пока блок пустой — посетители его не видят, админ видит плашку TODO.</div>
+                        <div class="admin-form-hint">Пока блок пустой — секция на странице не выводится.</div>
                     </div>
                 </div>
             </div>

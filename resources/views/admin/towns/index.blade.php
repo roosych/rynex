@@ -32,8 +32,8 @@
                     <td><strong>{{ $town->name }}</strong></td>
                     <td><code style="font-size:0.78rem;background:#f3f4f6;padding:2px 6px;border-radius:4px;">/appliance-repair-{{ $town->slug }}</code></td>
                     <td style="font-size:0.8rem;">
-                        {!! filled($town->recent_jobs) ? '✅' : '<span style="color:#b45309;">TODO</span>' !!} /
-                        {!! filled($town->reviews) ? '✅' : '<span style="color:#b45309;">TODO</span>' !!}
+                        {!! filled($town->recent_jobs) ? '✅' : '<span style="color:#9ca3af;">—</span>' !!} /
+                        {!! filled($town->reviews) ? '✅' : '<span style="color:#9ca3af;">—</span>' !!}
                     </td>
                     <td>
                         <span class="badge-status {{ $town->is_active ? 'badge-active' : 'badge-inactive' }}">
