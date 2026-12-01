@@ -551,54 +551,7 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                             <p class="wow fadeInUp" data-wow-delay="0.2s">Fill out the form and we'll get back to you fast. Most jobs are booked same or next day.</p>
                         </div>
                         <div class="book-appointment-form wow fadeInUp" data-wow-delay="0.4s">
-                            @if ($errors->any())
-                            <div class="booking-form-alert" role="alert">
-                                <strong>We couldn't send your request. Please fix:</strong>
-                                <ul>
-                                    @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                            @endif
-                            <form id="appointmentForm" action="{{ route('booking.store') }}" method="POST" data-toggle="validator">
-                                @csrf
-                                @include('partials.spam-trap', ['hpId' => 'home'])
-                                <div class="row">
-                                    <div class="form-group col-md-6 mb-4">
-                                        <input type="text" name="name" class="form-control" placeholder="Full Name Here" required>
-                                    </div>
-                                    <div class="form-group col-md-6 mb-4">
-                                        <input type="text" name="phone" class="form-control" placeholder="Phone Number" required>
-                                    </div>
-                                    <div class="form-group col-md-6 mb-4">
-                                        <input type="email" name="email" class="form-control" placeholder="Email Address" required>
-                                    </div>
-                                    <div class="form-group col-md-6 mb-4">
-                                        <select name="service" class="form-control form-select" required>
-                                            <option value="" disabled selected>Select appliance</option>
-                                            <option value="refrigerator_repair">Refrigerator Repair</option>
-                                            <option value="washer_repair">Washer Repair</option>
-                                            <option value="dryer_repair">Dryer Repair</option>
-                                            <option value="dishwasher_repair">Dishwasher Repair</option>
-                                            <option value="oven_stove_repair">Oven & Stove Repair</option>
-                                            <option value="other">Other Appliance</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group col-md-6 mb-4">
-                                        <input type="date" name="date" class="form-control" required>
-                                    </div>
-                                    <div class="form-group col-md-6 mb-4">
-                                        <input type="time" name="time" class="form-control" required>
-                                    </div>
-                                    <div class="form-group col-md-12 mb-5">
-                                        <textarea name="message" class="form-control" rows="4" placeholder="Describe the issue with your appliance..."></textarea>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <button type="submit" class="btn-default"><span>send request</span></button>
-                                    </div>
-                                </div>
-                            </form>
+                            @include('partials.booking-form-fields', ['hpId' => 'home'])
                         </div>
                     </div>
                 </div>
