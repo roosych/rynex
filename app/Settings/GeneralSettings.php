@@ -15,17 +15,17 @@ class GeneralSettings extends Settings
     public string $phone_secondary   = '+1 (555) 987-6543';
     public string $email                  = 'info@rynexfix.com';
     public string $booking_notify_emails  = 'info@rynexfix.com';
-    public string $address           = 'Chicago, IL';
-    public string $latitude          = '41.8781';
-    public string $longitude         = '-87.6298';
+    public string $address           = 'Buffalo Grove, IL — serving the north & northwest suburbs';
+    public string $latitude          = '';
+    public string $longitude         = '';
     public string $map_zoom          = '15';
-    public string $hours_weekday     = 'Monday - Friday : 8:00 am to 7:00 pm';
-    public string $hours_saturday    = 'Saturday : 9:00 am to 4:00 pm';
+    public string $hours_weekday     = 'Monday - Saturday : 8:00 am to 8:00 pm';
+    public string $hours_saturday    = 'Sunday : Closed';
     public string $footer_about      = 'RynexFix is a local appliance repair company. Fast, honest service — backed by a warranty.';
     public string $social_facebook   = '#';
     public string $social_instagram  = '#';
     public string $social_yelp       = '#';
-    public string $map_embed_url     = 'https://www.google.com/maps?q=Chicago,%20IL&output=embed';
+    public string $map_embed_url     = 'https://www.google.com/maps?q=Buffalo+Grove,+IL&z=11&output=embed';
 
     public static function group(): string
     {

@@ -1,10 +1,9 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="@yield('meta_description', 'Fast, affordable appliance repair near you. We fix refrigerators, washers, dryers, ovens & more. Certified technicians, same-day service, warranty included.')">
-<meta name="keywords" content="@yield('meta_keywords', 'appliance repair, refrigerator repair, washer repair, dryer repair, dishwasher repair, oven repair, HVAC repair, same day appliance repair near me')">
+<meta name="description" content="@yield('meta_description', 'Same-day appliance repair in Buffalo Grove & the northwest suburbs, IL. Refrigerators, washers, dryers, ovens & more. Call or text (224) 310-2110.')">
 <meta name="author" content="{{ $generalSettings->company_name }}">
-<title>@yield('title', 'Appliance Repair Services | Same Day Service Near You')</title>
+<title>@yield('title', 'Appliance Repair in Buffalo Grove, IL | RynexFix')</title>
 
 @php
     // Resolve the OG/Twitter image: page-supplied (@section('og_image')) → admin default → template fallback.
@@ -32,7 +31,7 @@
 <meta property="og:type" content="@yield('og_type', 'website')">
 <meta property="og:url" content="{{ $canonicalUrl }}">
 <meta property="og:title" content="@yield('og_title', $generalSettings->company_name)">
-<meta property="og:description" content="@yield('og_description', 'Fast, affordable appliance repair near you. Certified technicians, same-day service, warranty included.')">
+<meta property="og:description" content="@yield('og_description', 'Same-day appliance repair in Buffalo Grove & the northwest suburbs, IL.')">
 <meta property="og:image" content="{{ $ogImage }}">
 <meta property="og:image:secure_url" content="{{ $ogImage }}">
 <meta property="og:image:width" content="1200">
@@ -44,7 +43,7 @@
 {{-- Twitter Card --}}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="@yield('og_title', $generalSettings->company_name)">
-<meta name="twitter:description" content="@yield('og_description', 'Fast, affordable appliance repair near you.')">
+<meta name="twitter:description" content="@yield('og_description', 'Same-day appliance repair in Buffalo Grove & the northwest suburbs, IL.')">
 <meta name="twitter:image" content="{{ $ogImage }}">
 <meta name="twitter:image:alt" content="{{ $ogImageAlt }}">
 <link rel="icon" type="image/png" href="{{ $generalSettings->favicon ?: '/template/images/template/favicon.png' }}">

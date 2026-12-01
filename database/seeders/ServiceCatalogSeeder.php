@@ -246,7 +246,7 @@ class ServiceCatalogSeeder extends Seeder
                 ['slug' => $slug],
                 [
                     'title'            => $item['title'],
-                    'meta_description' => 'Professional ' . $item['title'] . ' in Chicago, IL. RynexFix technicians fix all major brands same day — backed by a 90-day warranty.',
+                    'meta_description' => $item['title'] . ' in Buffalo Grove & nearby suburbs. RynexFix fixes all major brands — call or text (224) 310-2110.',
                     'excerpt'          => $item['excerpt'],
                     'content'          => $content,
                     'sort_order'       => $index + 1,

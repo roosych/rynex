@@ -19,7 +19,7 @@ class SettingsSeeder extends Seeder
             ['group' => 'general', 'name' => 'phone_secondary',  'payload' => json_encode('+1 (555) 987-6543')],
             ['group' => 'general', 'name' => 'email',            'payload' => json_encode('info@rynexfix.com')],
             ['group' => 'general', 'name' => 'booking_notify_emails', 'payload' => json_encode('info@rynexfix.com')],
-            ['group' => 'general', 'name' => 'address',          'payload' => json_encode('Chicago, IL')],
+            ['group' => 'general', 'name' => 'address',          'payload' => json_encode('Buffalo Grove, IL — serving the north & northwest suburbs')],
             ['group' => 'general', 'name' => 'latitude',         'payload' => json_encode('41.8781')],
             ['group' => 'general', 'name' => 'longitude',        'payload' => json_encode('-87.6298')],
             ['group' => 'general', 'name' => 'hours_weekday',    'payload' => json_encode('Monday - Friday : 8:00 am to 7:00 pm')],
@@ -28,7 +28,7 @@ class SettingsSeeder extends Seeder
             ['group' => 'general', 'name' => 'social_facebook',  'payload' => json_encode('#')],
             ['group' => 'general', 'name' => 'social_instagram', 'payload' => json_encode('#')],
             ['group' => 'general', 'name' => 'social_yelp',      'payload' => json_encode('#')],
-            ['group' => 'general', 'name' => 'map_embed_url',    'payload' => json_encode('https://www.google.com/maps?q=Chicago,%20IL&output=embed')],
+            ['group' => 'general', 'name' => 'map_embed_url',    'payload' => json_encode('https://www.google.com/maps?q=Buffalo+Grove,+IL&z=11&output=embed')],
 
             // ── Hero ─────────────────────────────────────────────
             ['group' => 'hero', 'name' => 'title',    'payload' => json_encode('We Fix It Today. Guaranteed.')],
@@ -45,7 +45,7 @@ class SettingsSeeder extends Seeder
             ['group' => 'about', 'name' => 'mission_title',       'payload' => json_encode('our mission')],
             ['group' => 'about', 'name' => 'mission_text',        'payload' => json_encode('To deliver fast, reliable appliance repair with upfront pricing and zero surprises — every single time.')],
             ['group' => 'about', 'name' => 'vision_title',        'payload' => json_encode('our vision')],
-            ['group' => 'about', 'name' => 'vision_text',         'payload' => json_encode('To be the most trusted appliance repair company in Chicago — known for honesty, speed, and lasting results.')],
+            ['group' => 'about', 'name' => 'vision_text',         'payload' => json_encode('To be the most trusted appliance repair company in Buffalo Grove and the northwest suburbs — known for honesty, speed, and lasting results.')],
             ['group' => 'about', 'name' => 'values_title',        'payload' => json_encode('our values')],
             ['group' => 'about', 'name' => 'values_text',         'payload' => json_encode('Integrity, transparency, and craftsmanship. We treat every home like our own and every repair like it matters.')],
 
@@ -90,16 +90,16 @@ class SettingsSeeder extends Seeder
             ['group' => 'benefits', 'name' => 'b6_desc',     'payload' => json_encode('We come to your home — no hauling appliances to a shop')],
 
             // ── SEO (per-page meta) ───────────────────────────────
-            ['group' => 'seo', 'name' => 'home_title',          'payload' => json_encode('Appliance Repair in Chicago, IL | Same-Day Service | RynexFix')],
-            ['group' => 'seo', 'name' => 'home_description',     'payload' => json_encode('Fast, affordable appliance repair in Chicago, IL. We fix refrigerators, washers, dryers, ovens & more. Certified technicians, same-day service, 90-day warranty.')],
-            ['group' => 'seo', 'name' => 'about_title',         'payload' => json_encode('About RynexFix | Appliance Repair Experts in Chicago, IL')],
-            ['group' => 'seo', 'name' => 'about_description',   'payload' => json_encode('Learn about RynexFix Appliance Repair — your trusted local appliance repair experts since 2012. Certified technicians, 90-day warranty, serving Chicago, IL.')],
-            ['group' => 'seo', 'name' => 'services_title',      'payload' => json_encode('Appliance Repair Services in Chicago, IL | RynexFix')],
-            ['group' => 'seo', 'name' => 'services_description','payload' => json_encode('RynexFix offers refrigerator, washer, dryer, dishwasher, oven, and AC repair in Chicago, IL. Same-day service, upfront pricing, 90-day warranty.')],
+            ['group' => 'seo', 'name' => 'home_title',          'payload' => json_encode('Appliance Repair in Buffalo Grove & Nearby Suburbs | RynexFix')],
+            ['group' => 'seo', 'name' => 'home_description',     'payload' => json_encode('Same-day appliance repair in Buffalo Grove, Arlington Heights, Northbrook, Glenview & nearby suburbs. Call or text (224) 310-2110, Mon–Sat 8–8.')],
+            ['group' => 'seo', 'name' => 'about_title',         'payload' => json_encode('About RynexFix | Appliance Repair in Buffalo Grove, IL')],
+            ['group' => 'seo', 'name' => 'about_description',   'payload' => json_encode('RynexFix Appliance Repair is based in Buffalo Grove, IL and fixes home and commercial appliances across 20 north and northwest Chicago suburbs.')],
+            ['group' => 'seo', 'name' => 'services_title',      'payload' => json_encode('Appliance Repair Services | Buffalo Grove, IL | RynexFix')],
+            ['group' => 'seo', 'name' => 'services_description','payload' => json_encode('Refrigerator, washer, dryer, dishwasher, oven, cooktop and more — repaired same day across Buffalo Grove and the northwest suburbs. Call (224) 310-2110.')],
             ['group' => 'seo', 'name' => 'blog_title',          'payload' => json_encode('Appliance Repair Tips & Guides | RynexFix Blog')],
             ['group' => 'seo', 'name' => 'blog_description',    'payload' => json_encode('RynexFix Appliance Repair blog — tips, guides, and advice on keeping your home appliances running longer and saving money on repairs.')],
-            ['group' => 'seo', 'name' => 'booking_title',       'payload' => json_encode('Book Appliance Repair in Chicago, IL | RynexFix')],
-            ['group' => 'seo', 'name' => 'booking_description', 'payload' => json_encode('Book a same-day appliance repair with RynexFix in Chicago, IL. Fill out the form and we\'ll confirm your appointment fast. Certified technicians, 90-day warranty.')],
+            ['group' => 'seo', 'name' => 'booking_title',       'payload' => json_encode('Book Appliance Repair in Buffalo Grove, IL | RynexFix')],
+            ['group' => 'seo', 'name' => 'booking_description', 'payload' => json_encode('Book appliance repair in Buffalo Grove & the northwest suburbs. Send the form or call/text (224) 310-2110 — Mon–Sat, 8 AM to 8 PM.')],
         ];
 
         foreach ($rows as &$row) {

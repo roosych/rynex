@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Privacy Policy | ' . $generalSettings->company_name)
+@section('title', 'Privacy Policy | RynexFix Appliance Repair')
 @section('meta_description', 'How ' . $generalSettings->company_name . ' collects, uses, and protects the information you share with us.')
 @section('og_title', 'Privacy Policy | ' . $generalSettings->company_name)
 @section('og_description', 'How ' . $generalSettings->company_name . ' collects, uses, and protects the information you share with us.')
@@ -16,7 +16,7 @@
 
 @section('content')
 
-    @include('partials.page-header', ['pageTitle' => 'Privacy Policy', 'breadcrumb' => 'privacy policy'])
+    @include('partials.page-header', ['pageTitle' => 'Privacy Policy', 'breadcrumbs' => [['Privacy Policy', null]]])
 
     <div class="page-single-post">
         <div class="container">
@@ -26,7 +26,7 @@
 
                         <p><em>Last updated: September 2026</em></p>
 
-                        <p>{{ $generalSettings->company_name }} ("we," "us," or "our") provides appliance repair services in the Chicago, IL area and operates this website. This page explains what information we collect when you visit our site or book a service, how we use it, and how to reach us with questions.</p>
+                        <p>{{ $generalSettings->company_name }} ("we," "us," or "our") provides appliance repair services in Buffalo Grove, IL and the surrounding north and northwest suburbs and operates this website. This page explains what information we collect when you visit our site or book a service, how we use it, and how to reach us with questions.</p>
 
                         <h2>Information We Collect</h2>
                         <p>When you fill out our booking form, we collect what you provide: your name, phone number, ZIP code, the appliance brand and service you need, your preferred date, and any message you leave us. We use this to schedule and complete your repair — nothing more.</p>

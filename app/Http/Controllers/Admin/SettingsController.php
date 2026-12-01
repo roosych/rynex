@@ -8,6 +8,7 @@ use App\Settings\BenefitsSettings;
 use App\Settings\CodesSettings;
 use App\Settings\GeneralSettings;
 use App\Settings\HeroSettings;
+use App\Settings\LocalSettings;
 use App\Settings\ProcessSettings;
 use App\Settings\SeoSettings;
 use Illuminate\Http\RedirectResponse;
@@ -18,7 +19,7 @@ use ReflectionProperty;
 
 class SettingsController extends Controller
 {
-    private array $groups = ['general', 'hero', 'about', 'process', 'benefits', 'seo', 'codes'];
+    private array $groups = ['general', 'hero', 'about', 'process', 'benefits', 'seo', 'local', 'codes'];
 
     /** Settings fields uploaded as files, keyed by group. Input name is "{field}_file". */
     private array $uploadFields = [
@@ -109,6 +110,7 @@ class SettingsController extends Controller
             'process'  => ProcessSettings::class,
             'benefits' => BenefitsSettings::class,
             'seo'      => SeoSettings::class,
+            'local'    => LocalSettings::class,
             'codes'    => CodesSettings::class,
         };
     }

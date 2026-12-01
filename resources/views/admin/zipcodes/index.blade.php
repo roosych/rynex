@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'ZIP Codes')
-@section('page_title', 'ZIP Codes — Chicago Area')
+@section('page_title', 'ZIP Codes — Service Area')
 
 @section('content')
 

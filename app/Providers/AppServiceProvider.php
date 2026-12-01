@@ -7,6 +7,7 @@ use App\Settings\BenefitsSettings;
 use App\Settings\CodesSettings;
 use App\Settings\GeneralSettings;
 use App\Settings\HeroSettings;
+use App\Settings\LocalSettings;
 use App\Settings\ProcessSettings;
 use App\Settings\SeoSettings;
 use App\Models\Brand;
@@ -45,6 +46,7 @@ class AppServiceProvider extends ServiceProvider
             View::share('benefitsSettings', app(BenefitsSettings::class));
             View::share('seoSettings',      app(SeoSettings::class));
             View::share('codesSettings',    app(CodesSettings::class));
+            View::share('localSettings',    app(LocalSettings::class));
         }
 
         // Provide active brands to the trusted-brands slider partial wherever it's included
