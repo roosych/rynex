@@ -8,6 +8,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\PrivacyPolicyController;
+use App\Http\Controllers\TownController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ZipCodeController;
 use App\Http\Controllers\Admin\BrandController;
+use App\Http\Controllers\Admin\TownController as AdminTownController;
 
 // ─── Frontend ────────────────────────────────────────────────────────────────
 
@@ -32,6 +34,11 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('/book-service', [BookingController::class, 'index'])->name('booking');
 Route::post('/book-service', [BookingController::class, 'store'])->name('booking.store');
+
+// Town landing pages: /appliance-repair-buffalo-grove, /appliance-repair-northbrook, …
+Route::get('/appliance-repair-{slug}', [TownController::class, 'show'])
+    ->where('slug', '[a-z0-9-]+')
+    ->name('towns.show');
 
 Route::get('/privacy-policy', [PrivacyPolicyController::class, 'index'])->name('privacy');
 
@@ -52,6 +59,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::resource('services', AdminServiceController::class)->except(['show']);
     Route::post('services/reorder', [AdminServiceController::class, 'reorder'])->name('services.reorder');
     Route::resource('posts', AdminPostController::class)->except(['show']);
+    Route::resource('towns', AdminTownController::class)->except(['show']);
     Route::resource('faqs', FaqController::class)->except(['show']);
     Route::patch('brands/{brand}/toggle', [BrandController::class, 'toggle'])->name('brands.toggle');
     Route::resource('brands', BrandController::class)->except(['show']);

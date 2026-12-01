@@ -270,6 +270,11 @@
                     <i class="fa-solid fa-newspaper"></i> Blog Posts
                 </a>
             </li>
+            <li class="{{ Request::routeIs('admin.towns*') ? 'active' : '' }}">
+                <a href="{{ route('admin.towns.index') }}">
+                    <i class="fa-solid fa-map-location-dot"></i> Town Pages
+                </a>
+            </li>
             <li class="{{ Request::routeIs('admin.brands*') ? 'active' : '' }}">
                 <a href="{{ route('admin.brands.index') }}">
                     <i class="fa-solid fa-copyright"></i> Brands
