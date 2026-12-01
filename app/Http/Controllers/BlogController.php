@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Models\Service;
 
 class BlogController extends Controller
 {
@@ -29,6 +30,10 @@ class BlogController extends Controller
             ->take(3)
             ->get();
 
-        return view('pages.blog.show', compact('post', 'relatedPosts'));
+        $slugs           = $post->relatedServiceSlugs();
+        $relatedServices = Service::where('is_active', true)->whereIn('slug', $slugs)->get()
+            ->sortBy(fn ($s) => array_search($s->slug, $slugs))->values();
+
+        return view('pages.blog.show', compact('post', 'relatedPosts', 'relatedServices'));
     }
 }

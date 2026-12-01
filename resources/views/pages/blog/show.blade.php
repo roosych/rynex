@@ -13,27 +13,32 @@
 
 @push('schema')
 @php
-$articleSchema = \Spatie\SchemaOrg\Schema::blogPosting()
-    ->headline($post['title'] ?? '')
-    ->description($post['meta_description'] ?? '')
-    ->url(route('blog.show', $post->slug))
-    ->datePublished($post->published_at)
-    ->dateModified($post->updated_at)
-    ->author(
-        \Spatie\SchemaOrg\Schema::organization()
-            ->name($generalSettings->company_name)
-            ->url(url('/'))
-    )
-    ->publisher(
-        \Spatie\SchemaOrg\Schema::organization()
-            ->name($generalSettings->company_name)
-            ->url(url('/'))
-    );
-if ($postImage) {
-    $articleSchema->image($postImage);
-}
+    $postUrl = route('blog.show', $post->slug);
+    $article = array_filter([
+        '@context'         => 'https://schema.org',
+        '@type'            => 'BlogPosting',
+        'headline'         => $post->title,
+        'description'      => $post->meta_description,
+        'url'              => $postUrl,
+        'mainEntityOfPage' => $postUrl,
+        'datePublished'    => $post->published_at?->toDateString(),
+        'dateModified'     => ($post->updated_at ?? $post->published_at)?->toAtomString(),
+        'image'            => $postImage ?: url('/template/images/template/careref.jpg'),
+        'author'           => ['@type' => 'Organization', 'name' => 'RynexFix team', 'url' => \App\Support\LocalSeo::home()],
+        'publisher'        => \App\Support\LocalSeo::businessRef() + [
+            '@type' => 'Organization',
+            'name'  => 'RynexFix Appliance Repair',
+            'logo'  => ['@type' => 'ImageObject', 'url' => \App\Support\LocalSeo::logoUrl()],
+        ],
+    ]);
 @endphp
-{!! $articleSchema->toScript() !!}
+{!! \App\Support\LocalSeo::script($article) !!}
+{!! \App\Support\LocalSeo::script(\App\Support\LocalSeo::breadcrumbs([
+    ['Home', \App\Support\LocalSeo::home()],
+    ['Blog', route('blog.index')],
+    [$post->title, $postUrl],
+])) !!}
+{!! \App\Support\LocalSeo::script(\App\Support\LocalSeo::faqPage(\App\Support\ContentRenderer::faqs($post->content))) !!}
 @endpush
 
 @push('styles')
@@ -43,6 +48,7 @@ if ($postImage) {
     .post-single-meta ol.breadcrumb { background: transparent; padding: 0; margin: 0; gap: 24px; }
     .post-single-meta ol.breadcrumb li { color: rgba(255,255,255,0.75); font-size: 0.9rem; display: flex; align-items: center; gap: 6px; list-style: none; padding: 0; }
     .post-single-meta ol.breadcrumb li::before { display: none; }
+    .post-entry h3 { font-size: 1.2rem; font-weight: 700; margin: 24px 0 10px; }
     .post-entry h2 { font-size: 1.5rem; font-weight: 700; color: var(--accent-color); margin: 36px 0 16px; }
     .post-entry ul { padding-left: 20px; margin-bottom: 24px; }
     .post-entry ul li { color: var(--text-color); margin-bottom: 10px; line-height: 1.7; }
@@ -59,10 +65,21 @@ if ($postImage) {
                 <div class="col-lg-12">
                     <div class="page-header-box">
                         <h1 class="text-anime-style-3" data-cursor="-opaque">{{ $post['title'] ?? 'Blog Post' }}</h1>
+                        <nav aria-label="Breadcrumb" class="wow fadeInUp">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+                                <li class="breadcrumb-item"><a href="{{ route('blog.index') }}">Blog</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">{{ \Illuminate\Support\Str::limit($post->title, 40) }}</li>
+                            </ol>
+                        </nav>
                         <div class="post-single-meta wow fadeInUp">
                             <ol class="breadcrumb">
-                                <li><i class="fa-regular fa-clock"></i> {{ $post['date'] ?? '' }}</li>
+                                <li><i class="fa-regular fa-clock"></i> <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post['date'] ?? '' }}</time></li>
+                                @if ($post->updated_at && $post->published_at && $post->updated_at->gt($post->published_at->endOfDay()))
+                                <li><i class="fa-regular fa-pen-to-square"></i> Updated <time datetime="{{ $post->updated_at->toDateString() }}">{{ $post->updated_at->format('M j, Y') }}</time></li>
+                                @endif
                                 <li><i class="fa-regular fa-folder"></i> {{ $post['category'] ?? '' }}</li>
+                                <li><i class="fa-regular fa-user"></i> RynexFix team</li>
                             </ol>
                         </div>
                     </div>
@@ -77,18 +94,33 @@ if ($postImage) {
                 <div class="col-lg-12">
                     <div class="post-featured-image" style="margin-bottom:40px;">
                         <figure class="image-anime reveal">
-                            <img src="{{ $post->image_url ?: '/template/images/template/careref.jpg' }}" alt="{{ $post['title'] ?? '' }}">
+                            <img src="{{ $post->image_url ?: '/template/images/template/careref.jpg' }}" alt="{{ $post['title'] ?? '' }}" width="405" height="320" fetchpriority="high">
                         </figure>
                     </div>
                     <div class="post-entry">
-                        {!! $post['content'] ?? '<p>Article content coming soon.</p>' !!}
+                        {!! \App\Support\ContentRenderer::render($post['content'] ?? '<p>Article content coming soon.</p>') !!}
+                    </div>
+
+                    @if ($relatedServices->isNotEmpty())
+                    <div class="seo-block">
+                        <h2>Related Repair Services</h2>
+                        <ul class="seo-link-list">
+                            @foreach ($relatedServices as $rs)
+                            <li><a href="{{ route('services.show', $rs->slug) }}">{{ $rs->title }} in {{ $localSettings->base_city }}</a></li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    @endif
+
+                    <div class="seo-block">
+                        @include('partials.cta-bar', ['ctaText' => 'Live in ' . $localSettings->base_city . ' or a nearby suburb? Our technicians can take a look — call or text ' . \App\Support\LocalSeo::phoneDisplay($generalSettings->phone_primary) . '.'])
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    @if (!empty($relatedPosts))
+    @if ($relatedPosts->isNotEmpty())
     <div class="related-posts">
         <div class="container">
             <div class="section-title" style="margin-bottom:40px;">
@@ -100,7 +132,7 @@ if ($postImage) {
                     <div class="post-item wow fadeInUp">
                         <div class="post-featured-image">
                             <a href="{{ route('blog.show', $related['slug']) }}" data-cursor-text="View">
-                                <figure class="image-anime"><img src="{{ $related->image_url ?: '/template/images/template/careref.jpg' }}" alt="{{ $related['title'] }}"></figure>
+                                <figure class="image-anime"><img src="{{ $related->image_url ?: '/template/images/template/careref.jpg' }}" alt="{{ $related['title'] }}" width="405" height="320" loading="lazy"></figure>
                             </a>
                         </div>
                         <div class="post-item-body">

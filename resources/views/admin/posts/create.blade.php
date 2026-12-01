@@ -89,6 +89,15 @@
                     </div>
 
                     <div class="mb-4">
+                        <label class="admin-form-label" for="related_services">Related services</label>
+                        <input type="text" id="related_services" name="related_services"
+                               class="form-control @error('related_services') is-invalid @enderror"
+                               value="{{ old('related_services', '') }}" placeholder="washer-repair, dryer-repair">
+                        <div class="admin-form-hint">Slug'и услуг через запятую — ссылки под статьёй и статья в блоке на странице услуги</div>
+                        @error('related_services')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+
+                    <div class="mb-4">
                         <label class="admin-form-label" for="published_at">Publish Date <span style="color:#e63946;">*</span></label>
                         <input type="date" id="published_at" name="published_at"
                                class="form-control @error('published_at') is-invalid @enderror"

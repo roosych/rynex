@@ -11,7 +11,7 @@ class Post extends Model implements HasMedia
     use InteractsWithMedia;
 
     protected $fillable = [
-        'title', 'slug', 'meta_title', 'meta_description', 'category',
+        'title', 'slug', 'meta_title', 'meta_description', 'category', 'related_services',
         'published_at', 'image', 'content', 'is_active',
     ];
 
@@ -40,6 +40,12 @@ class Post extends Model implements HasMedia
         $this->addMediaConversion('og')
             ->width(1200)->height(630)
             ->performOnCollections('image');
+    }
+
+    /** @return list<string> service slugs */
+    public function relatedServiceSlugs(): array
+    {
+        return collect(explode(',', (string) $this->related_services))->map(fn ($s) => trim($s))->filter()->values()->all();
     }
 
     // Keeps frontend views working: $post['date'] returns "May 8, 2025"
