@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', $post->meta_title ?: (($post['title'] ?? 'Blog Post') . ' | ' . $generalSettings->company_name . ' Blog'))
+@section('title', $post->meta_title ?: (mb_strlen($post->title . ' | RynexFix') <= 60 ? $post->title . ' | RynexFix' : $post->title))
 @section('meta_description', $post['meta_description'] ?? ('Appliance repair tips and advice from ' . $generalSettings->company_name . ' technicians.'))
-@section('og_title', $post->meta_title ?: ($post['title'] ?? ($generalSettings->company_name . ' Blog')))
+@section('og_title', $post->meta_title ?: $post->title)
 @section('og_description', $post['meta_description'] ?? ('Appliance repair tips and advice from ' . $generalSettings->company_name . ' technicians.'))
 @section('og_type', 'article')
 @php $postImage = $post->og_image_url ?: null; @endphp
