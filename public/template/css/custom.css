@@ -7865,3 +7865,5 @@ header.main-header .header-sticky.active{
 }
 /* width/height attributes reserve space (CLS); keep natural aspect ratio. Zero specificity so template rules still win. */
 :where(img[width][height]){ height: auto; }
+/* Theme sets the breadcrumb divider to its demo URL — use a plain separator */
+.page-header-box .breadcrumb{ --bs-breadcrumb-divider: "/"; }
