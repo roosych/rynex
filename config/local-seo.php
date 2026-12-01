@@ -10,7 +10,7 @@ return [
         'washer-repair'                  => ['dryer-repair', 'dishwasher-repair'],
         'dryer-repair'                   => ['washer-repair', 'vent-hood-repair'],
         'dishwasher-repair'              => ['garbage-disposal-repair', 'washer-repair'],
-        'garbage-disposal-repair'        => ['dishwasher-repair', 'ice-maker-repair'],
+        'garbage-disposal-repair'        => ['dishwasher-repair', 'washer-repair'],
         'refrigerator-repair'            => ['freezer-repair', 'ice-maker-repair', 'wine-refrigerator-repair'],
         'freezer-repair'                 => ['refrigerator-repair', 'ice-maker-repair', 'wine-refrigerator-repair'],
         'ice-maker-repair'               => ['refrigerator-repair', 'freezer-repair'],
