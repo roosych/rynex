@@ -7833,3 +7833,35 @@ header.main-header .header-sticky.active{
 .booking-form-alert strong{ display:block; margin-bottom: 6px; }
 .booking-form-alert ul{ margin: 0; padding-left: 18px; }
 .booking-form-alert li{ margin: 2px 0; }
+/* ── Local SEO blocks (service / town / post pages) ─────────────────────── */
+.service-entry.seo-longform h2{ font-size: 34px; margin: 40px 0 16px; }
+.service-entry.seo-longform h3{ font-size: 22px; margin: 24px 0 10px; }
+.service-entry.seo-longform ul li{ width: 100%; }
+.seo-cta-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; padding:20px 24px; margin-bottom:40px; border-radius:12px; background: var(--secondary-color); }
+.seo-cta-bar p{ margin:0; flex:1 1 260px; color: var(--primary-color); font-weight:500; }
+.seo-cta-bar .btn-default{ white-space:nowrap; }
+.seo-block{ margin: 50px 0 0; }
+.seo-block h2{ font-size: 34px; letter-spacing:-0.02em; margin-bottom: 16px; }
+.seo-town-list{ display:flex; flex-wrap:wrap; gap:10px; list-style:none; padding:0; margin:0; }
+.seo-town-list li{ padding:6px 14px; border:1px solid var(--divider-color); border-radius:999px; font-size:15px; }
+.seo-town-list li a{ color: var(--accent-color); font-weight:500; }
+.dark-section .seo-town-list li{ border-color: var(--dark-divider-color); color: var(--white-color); }
+.seo-link-list{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px 24px; }
+.seo-link-list li a{ color: var(--accent-color); font-weight:500; }
+.faq-item{ padding: 18px 0; border-bottom: 1px solid var(--divider-color); }
+.faq-item h3{ font-size: 20px !important; margin: 0 0 8px !important; }
+.faq-item p{ margin-bottom: 0; }
+.seo-todo{ margin: 16px 0; padding: 12px 16px; border: 2px dashed #d97706; border-radius: 8px; background: #fffbeb; color: #92400e; font-size: 14px; font-weight: 500; }
+.google-reviews-box{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px 28px; text-align:center; padding:36px 24px; border-radius:12px; background:#fff; box-shadow:0 4px 24px rgba(0,0,0,0.08); }
+.google-reviews-box .gr-score{ font-size:3.2rem; font-weight:800; color: var(--primary-color); line-height:1; }
+.google-reviews-box .gr-stars{ color:#f59e0b; font-size:1.2rem; }
+.google-reviews-box p{ margin:0; }
+.footer-nap{ width:100%; text-align:center; padding: 0 0 20px; color: rgba(255,255,255,0.8); font-size: 15px; }
+.footer-nap a{ color: inherit; }
+.footer-nap .footer-nap-links{ display:block; margin-top:6px; }
+.footer-nap .footer-nap-links a{ margin: 0 8px; text-decoration: underline; }
+@media (max-width: 767px){
+    .service-entry.seo-longform h2, .seo-block h2{ font-size: 26px; }
+}
+/* width/height attributes reserve space (CLS); keep natural aspect ratio. Zero specificity so template rules still win. */
+:where(img[width][height]){ height: auto; }

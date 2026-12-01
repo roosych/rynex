@@ -7,7 +7,7 @@
 
 @section('content')
 
-    @include('partials.page-header', ['pageTitle' => 'Our Services', 'breadcrumb' => 'services'])
+    @include('partials.page-header', ['pageTitle' => 'Appliance Repair Services in ' . $localSettings->base_city . ' & Nearby Suburbs', 'breadcrumbs' => [['Services', null]]])
 
     <section class="page-services" style="padding:80px 0;">
         <div class="container">
@@ -20,7 +20,7 @@
                             <a href="{{ route('services.show', $service->slug) }}" data-cursor-text="View">
                                 <figure class="image-anime">
                                     <img src="{{ $service->image_url ?: '/template/images/template/service-maintenance-worker-repairing.jpg' }}"
-                                         alt="{{ $service->title }}">
+                                         alt="{{ $service->title }} in {{ $localSettings->base_city }}, IL" width="405" height="320" @if($index > 2) loading="lazy" @endif>
                                 </figure>
                             </a>
                         </div>
@@ -46,7 +46,7 @@
                     <div class="process-video-box">
                         <div class="process-video-image">
                             <figure class="image-anime">
-                                <img src="/template/images/template/technicianatwork.jpg" alt="{{ $generalSettings->company_name }} technician at work">
+                                <img src="/template/images/template/technicianatwork.jpg" alt="RynexFix technician at work on a kitchen appliance" width="1376" height="768" loading="lazy">
                             </figure>
                         </div>
                         <div class="video-play-box wow fadeInUp">
@@ -87,7 +87,7 @@
     </section>
 
     @include('partials.trusted-brands')
-    @include('partials.testimonials')
+    @include('partials.google-reviews')
     @include('partials.ticker')
 
 @endsection

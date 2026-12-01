@@ -85,7 +85,7 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                     <div class="hero-cta-info">
                         <div class="hero-cta-item wow fadeInUp">
                             <div class="hero-cta-item-header">
-                                <div class="icon-box"><img src="/template/images/icon-contact-now.svg" alt=""></div>
+                                <div class="icon-box"><img src="/template/images/icon-contact-now.svg" alt="" width="40" height="40"></div>
                                 <div class="hero-cta-item-title"><h2>Contact Us</h2></div>
                             </div>
                             <div class="hero-cta-item-content">
@@ -95,16 +95,17 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                         </div>
                         <div class="hero-cta-item wow fadeInUp" data-wow-delay="0.2s">
                             <div class="hero-cta-item-header">
-                                <div class="icon-box"><img src="/template/images/icon-location.svg" alt=""></div>
-                                <div class="hero-cta-item-title"><h2>Our Location</h2></div>
+                                <div class="icon-box"><img src="/template/images/icon-location.svg" alt="" width="40" height="40"></div>
+                                <div class="hero-cta-item-title"><h2>Service Area</h2></div>
                             </div>
                             <div class="hero-cta-item-content">
-                                <p>{{ $generalSettings->address }}</p>
+                                <p>Based in {{ $localSettings->base_city }}, {{ $localSettings->base_region }}</p>
+                                <p><a href="#areas-we-serve">{{ count($localSettings->towns()) }} north &amp; northwest suburbs</a></p>
                             </div>
                         </div>
                         <div class="hero-cta-item wow fadeInUp" data-wow-delay="0.4s">
                             <div class="hero-cta-item-header">
-                                <div class="icon-box"><img src="/template/images/icon-watch.svg" alt=""></div>
+                                <div class="icon-box"><img src="/template/images/icon-watch.svg" alt="" width="40" height="40"></div>
                                 <div class="hero-cta-item-title"><h2>Working Hours</h2></div>
                             </div>
                             <div class="hero-cta-item-content">
@@ -126,12 +127,12 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                     <div class="about-us-image">
                         <div class="about-img-1">
                             <figure class="image-anime reveal">
-                                <img src="/template/images/template/service-maintenance-worker-repairing.jpg" alt="Certified appliance repair technician">
+                                <img src="/template/images/template/service-maintenance-worker-repairing.jpg" alt="RynexFix technician repairing a home appliance" width="1000" height="998" loading="lazy">
                             </figure>
                         </div>
                         <div class="contact-us-circle">
                             <a href="{{ route('about') }}" aria-label="Learn more about us">
-                                <img src="/template/images/contact-us-circle.svg" alt="" aria-hidden="true">
+                                <img src="/template/images/contact-us-circle.svg" alt="" aria-hidden="true" width="160" height="160" loading="lazy">
                             </a>
                         </div>
                     </div>
@@ -162,19 +163,19 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                 <div class="col-lg-12">
                     <div class="about-counter-list">
                         <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-1.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-about-counter-1.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->satisfaction_rate }}</span>%</h2><p>{{ $aboutSettings->satisfaction_rate_label }}</p></div>
                         </div>
                         <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-2.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-about-counter-2.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->years_experience }}</span>+</h2><p>{{ $aboutSettings->years_experience_label }}</p></div>
                         </div>
                         <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-3.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-about-counter-3.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->appliances_repaired }}</span>+</h2><p>{{ $aboutSettings->appliances_repaired_label }}</p></div>
                         </div>
                         <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-4.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-about-counter-4.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->cities_served }}</span>+</h2><p>{{ $aboutSettings->cities_served_label }}</p></div>
                         </div>
                     </div>
@@ -203,7 +204,7 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                             <a href="{{ route('services.show', $service->slug) }}" data-cursor-text="View">
                                 <figure class="image-anime">
                                     <img src="{{ $service->image_url ?: '/template/images/template/service-maintenance-worker-repairing.jpg' }}"
-                                         alt="{{ $service->title }}">
+                                         alt="{{ $service->title }} in {{ $localSettings->base_city }}, IL" width="405" height="320" loading="lazy">
                                 </figure>
                             </a>
                         </div>
@@ -222,6 +223,30 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                     <div class="section-footer-text wow fadeInUp" data-wow-delay="0.2s">
                         <p>Something broken at home? <a href="{{ route('booking') }}">Give us a call — we'll be there today.</a></p>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Areas We Serve --}}
+    <div class="our-service-area" id="areas-we-serve" style="padding:80px 0 20px;">
+        <div class="container">
+            <div class="row section-row">
+                <div class="col-lg-12">
+                    <div class="section-title section-title-center">
+                        <span class="section-eyebrow wow fadeInUp">areas we serve</span>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">Appliance Repair Across Buffalo Grove &amp; the Northwest Suburbs</h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.2s">We're based in {{ $localSettings->base_city }} and schedule visits across {{ count($localSettings->towns()) }} nearby towns in Cook and Lake counties. Same-day appointments are often available — call or text <a href="tel:{{ \App\Support\LocalSeo::e164($generalSettings->phone_primary) }}">{{ \App\Support\LocalSeo::phoneDisplay($generalSettings->phone_primary) }}</a> to check today's schedule.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <ul class="seo-town-list wow fadeInUp" style="justify-content:center;">
+                        @foreach (\App\Support\LocalSeo::townLinks() as $town)
+                            <li>@if ($town['url'])<a href="{{ $town['url'] }}">{{ $town['name'] }}, IL</a>@else{{ $town['name'] }}, IL @endif</li>
+                        @endforeach
+                    </ul>
                 </div>
             </div>
         </div>
@@ -257,7 +282,7 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                 <div class="col-lg-5">
                     <div class="why-choose-image">
                         <figure class="image-anime reveal">
-                            <img src="/template/images/template/technicianatwork.jpg" alt="Expert appliance repair technician">
+                            <img src="/template/images/template/technicianatwork.jpg" alt="Appliance repair technician at work in a customer's kitchen" width="1376" height="768" loading="lazy">
                         </figure>
                     </div>
                 </div>
@@ -276,7 +301,7 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                     <div class="process-video-box">
                         <div class="process-video-image">
                             <figure class="image-anime">
-                                <img src="/template/images/template/process.webp" alt="Appliance repair in progress">
+                                <img src="/template/images/template/process.webp" alt="Appliance repair in progress" width="1024" height="1024" loading="lazy">
                             </figure>
                         </div>
                         <div class="video-play-box wow fadeInUp" data-wow-delay="0.2s">
@@ -356,13 +381,13 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                     <div class="how-we-work-image">
                         <div class="how-we-work-img">
                             <figure class="image-anime">
-                                <img src="/template/images/template/athome.jpg" alt="Technician repairing appliance at home">
+                                <img src="/template/images/template/athome.jpg" alt="Technician repairing an appliance at a customer's home" width="550" height="654" loading="lazy">
                             </figure>
                         </div>
                         <div class="how-work-contact-info wow fadeInUp" data-wow-delay="0.2s">
                             <h2>Questions? We're Here to Help!</h2>
                             <div class="how-work-contact-box">
-                                <div class="icon-box"><img src="/template/images/icon-phone.svg" alt=""></div>
+                                <div class="icon-box"><img src="/template/images/icon-phone.svg" alt="" width="40" height="40" loading="lazy"></div>
                                 <div class="how-work-contact-content">
                                     <h3><a href="tel:{{ preg_replace('/[^\d+]/', '', $generalSettings->phone_primary) }}">{{ $generalSettings->phone_primary }}</a></h3>
                                 </div>
@@ -390,36 +415,36 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                 <div class="col-lg-4 col-md-6 order-lg-1 order-md-1 order-1">
                     <div class="our-benefit-box-1">
                         <div class="our-benefit-item wow fadeInUp">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-1.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-1.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b1_title }}</h3><p>{{ $benefitsSettings->b1_desc }}</p></div>
                         </div>
                         <div class="our-benefit-item wow fadeInUp" data-wow-delay="0.2s">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-2.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-2.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b2_title }}</h3><p>{{ $benefitsSettings->b2_desc }}</p></div>
                         </div>
                         <div class="our-benefit-item wow fadeInUp" data-wow-delay="0.4s">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-3.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-3.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b3_title }}</h3><p>{{ $benefitsSettings->b3_desc }}</p></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-4 order-lg-2 order-md-3 order-2">
                     <div class="our-benefit-image">
-                        <figure><img src="/template/images/template/ds.png" alt="Quality appliance repair service"></figure>
+                        <figure><img src="/template/images/template/ds.png" alt="Repaired kitchen appliances" width="680" height="647" loading="lazy"></figure>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 order-lg-3 order-md-2 order-3">
                     <div class="our-benefit-box-2">
                         <div class="our-benefit-item wow fadeInUp">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-4.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-4.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b4_title }}</h3><p>{{ $benefitsSettings->b4_desc }}</p></div>
                         </div>
                         <div class="our-benefit-item wow fadeInUp" data-wow-delay="0.2s">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-5.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-5.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b5_title }}</h3><p>{{ $benefitsSettings->b5_desc }}</p></div>
                         </div>
                         <div class="our-benefit-item wow fadeInUp" data-wow-delay="0.4s">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-6.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-6.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b6_title }}</h3><p>{{ $benefitsSettings->b6_desc }}</p></div>
                         </div>
                     </div>
@@ -428,8 +453,8 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
         </div>
     </div>
 
-    {{-- Testimonials (moved here temporarily, in place of Platform Ratings — see partials/platform-ratings.blade.php) --}}
-    @include('partials.testimonials')
+    {{-- Real Google rating (Admin → Settings → Local SEO). Replaces the placeholder testimonials. --}}
+    @include('partials.google-reviews')
 
     {{-- FAQs --}}
     <div class="our-faqs bg-section dark-section">
@@ -490,7 +515,7 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                         <div class="post-featured-image">
                             <a href="{{ route('blog.show', $post->slug) }}" data-cursor-text="View">
                                 <figure class="image-anime">
-                                    <img src="{{ $post->image_url ?: '/template/images/template/careref.jpg' }}" alt="{{ $post->title }}">
+                                    <img src="{{ $post->image_url ?: '/template/images/template/careref.jpg' }}" alt="{{ $post->title }}" width="405" height="320" loading="lazy">
                                 </figure>
                             </a>
                         </div>
@@ -517,11 +542,11 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                     <div class="book-appointment-content">
                         <div class="booking-contact-list">
                             <div class="booking-contact-item wow fadeInUp">
-                                <div class="icon-box"><img src="/template/images/icon-location-white.svg" alt=""></div>
-                                <div class="booking-contact-content"><p>{{ $generalSettings->address }}</p></div>
+                                <div class="icon-box"><img src="/template/images/icon-location-white.svg" alt="" width="40" height="40" loading="lazy"></div>
+                                <div class="booking-contact-content"><p>Serving {{ $localSettings->area_name }}</p></div>
                             </div>
                             <div class="booking-contact-item wow fadeInUp" data-wow-delay="0.2s">
-                                <div class="icon-box"><img src="/template/images/icon-phone-white.svg" alt=""></div>
+                                <div class="icon-box"><img src="/template/images/icon-phone-white.svg" alt="" width="40" height="40" loading="lazy"></div>
                                 <div class="booking-contact-content">
                                     <p><a href="tel:{{ preg_replace('/[^\d+]/', '', $generalSettings->phone_primary) }}">{{ $generalSettings->phone_primary }}</a></p>
                                     @if (filled($generalSettings->phone_secondary))
@@ -531,7 +556,7 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                             </div>
                         </div>
                         <div class="google-map-iframe">
-                            <iframe src="{{ $generalSettings->mapEmbedSrc() }}" title="Map showing {{ $generalSettings->company_name }} location" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            <iframe src="{{ $generalSettings->mapEmbedSrc() }}" title="Map of the RynexFix service area around {{ $localSettings->base_city }}, {{ $localSettings->base_region }}" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
                     </div>
                 </div>

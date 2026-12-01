@@ -7,7 +7,7 @@
 
 @section('content')
 
-    @include('partials.page-header', ['pageTitle' => 'About Us', 'breadcrumb' => 'about us'])
+    @include('partials.page-header', ['pageTitle' => 'About RynexFix Appliance Repair', 'breadcrumbs' => [['About Us', null]]])
 
     {{-- About Us --}}
     <div class="about-us">
@@ -17,12 +17,12 @@
                     <div class="about-us-image">
                         <div class="about-img-1">
                             <figure class="image-anime reveal">
-                                <img src="/template/images/template/service-maintenance-worker-repairing.jpg" alt="Certified appliance repair technician">
+                                <img src="/template/images/template/service-maintenance-worker-repairing.jpg" alt="RynexFix technician repairing a home appliance" width="1000" height="998" loading="lazy">
                             </figure>
                         </div>
                         <div class="contact-us-circle">
                             <a href="{{ route('booking') }}" aria-label="Book a service">
-                                <img src="/template/images/contact-us-circle.svg" alt="" aria-hidden="true">
+                                <img src="/template/images/contact-us-circle.svg" alt="" aria-hidden="true" width="160" height="160" loading="lazy">
                             </a>
                         </div>
                     </div>
@@ -53,19 +53,19 @@
                 <div class="col-lg-12">
                     <div class="about-counter-list">
                         <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-1.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-about-counter-1.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->satisfaction_rate }}</span>%</h2><p>{{ $aboutSettings->satisfaction_rate_label }}</p></div>
                         </div>
                         <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-2.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-about-counter-2.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->years_experience }}</span>+</h2><p>{{ $aboutSettings->years_experience_label }}</p></div>
                         </div>
                         <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-3.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-about-counter-3.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->appliances_repaired }}</span>+</h2><p>{{ $aboutSettings->appliances_repaired_label }}</p></div>
                         </div>
                         <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-4.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-about-counter-4.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->cities_served }}</span>+</h2><p>{{ $aboutSettings->cities_served_label }}</p></div>
                         </div>
                     </div>
@@ -90,21 +90,21 @@
                 <div class="col-lg-12">
                     <div class="mission-vision-list mb-5">
                         <div class="mission-vision-item wow fadeInUp">
-                            <div class="icon-box"><img src="/template/images/icon-our-mission.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-our-mission.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="mission-vision-content">
                                 <h3>{{ $aboutSettings->mission_title }}</h3>
                                 <p>{{ $aboutSettings->mission_text }}</p>
                             </div>
                         </div>
                         <div class="mission-vision-item active wow fadeInUp" data-wow-delay="0.2s">
-                            <div class="icon-box"><img src="/template/images/icon-our-vision.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-our-vision.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="mission-vision-content">
                                 <h3>{{ $aboutSettings->vision_title }}</h3>
                                 <p>{{ $aboutSettings->vision_text }}</p>
                             </div>
                         </div>
                         <div class="mission-vision-item wow fadeInUp" data-wow-delay="0.4s">
-                            <div class="icon-box"><img src="/template/images/icon-our-value.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-our-value.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="mission-vision-content">
                                 <h3>{{ $aboutSettings->values_title }}</h3>
                                 <p>{{ $aboutSettings->values_text }}</p>
@@ -135,36 +135,36 @@
                 <div class="col-lg-4 col-md-6 order-lg-1 order-md-1 order-1">
                     <div class="our-benefit-box-1">
                         <div class="our-benefit-item wow fadeInUp">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-1.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-1.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b1_title }}</h3><p>{{ $benefitsSettings->b1_desc }}</p></div>
                         </div>
                         <div class="our-benefit-item wow fadeInUp" data-wow-delay="0.2s">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-2.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-2.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b2_title }}</h3><p>{{ $benefitsSettings->b2_desc }}</p></div>
                         </div>
                         <div class="our-benefit-item wow fadeInUp" data-wow-delay="0.4s">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-3.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-3.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b3_title }}</h3><p>{{ $benefitsSettings->b3_desc }}</p></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-4 order-lg-2 order-md-3 order-2">
                     <div class="our-benefit-image">
-                        <figure><img src="/template/images/template/ds.png" alt="Quality appliance repair service"></figure>
+                        <figure><img src="/template/images/template/ds.png" alt="Repaired kitchen appliances" width="680" height="647" loading="lazy"></figure>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 order-lg-3 order-md-2 order-3">
                     <div class="our-benefit-box-2">
                         <div class="our-benefit-item wow fadeInUp">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-4.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-4.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b4_title }}</h3><p>{{ $benefitsSettings->b4_desc }}</p></div>
                         </div>
                         <div class="our-benefit-item wow fadeInUp" data-wow-delay="0.2s">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-5.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-5.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b5_title }}</h3><p>{{ $benefitsSettings->b5_desc }}</p></div>
                         </div>
                         <div class="our-benefit-item wow fadeInUp" data-wow-delay="0.4s">
-                            <div class="icon-box"><img src="/template/images/icon-benefit-6.svg" alt=""></div>
+                            <div class="icon-box"><img src="/template/images/icon-benefit-6.svg" alt="" width="40" height="40" loading="lazy"></div>
                             <div class="our-benefit-item-content"><h3>{{ $benefitsSettings->b6_title }}</h3><p>{{ $benefitsSettings->b6_desc }}</p></div>
                         </div>
                     </div>
@@ -174,7 +174,7 @@
     </div>
 
     {{-- Testimonials --}}
-    @include('partials.testimonials')
+    @include('partials.google-reviews')
 
     {{-- Ticker --}}
     @include('partials.ticker')

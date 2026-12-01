@@ -16,7 +16,7 @@
 
 @section('content')
 
-    @include('partials.page-header', ['pageTitle' => 'Our Blog', 'breadcrumb' => 'blog'])
+    @include('partials.page-header', ['pageTitle' => 'Appliance Repair Tips & Guides', 'breadcrumbs' => [['Blog', null]]])
 
     <div class="page-blog">
         <div class="container">
@@ -27,7 +27,7 @@
                         <div class="post-featured-image">
                             <a href="{{ route('blog.show', $post['slug']) }}" data-cursor-text="View">
                                 <figure class="image-anime">
-                                    <img src="{{ $post->image_url ?: '/template/images/template/careref.jpg' }}" alt="{{ $post['title'] }}">
+                                    <img src="{{ $post->image_url ?: '/template/images/template/careref.jpg' }}" alt="{{ $post['title'] }}" width="405" height="320" loading="lazy">
                                 </figure>
                             </a>
                         </div>
