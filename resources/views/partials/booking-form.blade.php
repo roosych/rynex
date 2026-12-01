@@ -187,6 +187,7 @@
                         @endif
                         <form id="appointmentForm" action="{{ route('booking.store') }}" method="POST" data-toggle="validator">
                             @csrf
+                            @include('partials.spam-trap', ['hpId' => 'booking'])
                             <div class="row">
                                 <div class="form-group col-md-6 mb-4">
                                     <input type="text" name="name" class="form-control" placeholder="Full Name Here" value="{{ old('name') }}" required data-required-error="Please enter your name.">
@@ -264,11 +265,13 @@
         </button>
     </div>
 </div>
+@if (session('lead_tracked'))
 <script>
 if (typeof gtag === 'function') {
     gtag('event', 'generate_lead', { form_id: 'appointmentForm' });
 }
 </script>
+@endif
 @endif
 
 @push('scripts')

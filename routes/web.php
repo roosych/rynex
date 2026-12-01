@@ -37,7 +37,9 @@ Route::permanentRedirect('/blog/washer-shaking-what-it-means', '/blog/how-to-tel
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('/book-service', [BookingController::class, 'index'])->name('booking');
-Route::post('/book-service', [BookingController::class, 'store'])->name('booking.store');
+Route::post('/book-service', [BookingController::class, 'store'])
+    ->middleware('throttle:5,10') // max 5 submissions per IP per 10 minutes
+    ->name('booking.store');
 
 // Town landing pages: /appliance-repair-buffalo-grove, /appliance-repair-northbrook, …
 Route::get('/appliance-repair-{slug}', [TownController::class, 'show'])

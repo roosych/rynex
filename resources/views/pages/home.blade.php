@@ -563,6 +563,7 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                             @endif
                             <form id="appointmentForm" action="{{ route('booking.store') }}" method="POST" data-toggle="validator">
                                 @csrf
+                                @include('partials.spam-trap', ['hpId' => 'home'])
                                 <div class="row">
                                     <div class="form-group col-md-6 mb-4">
                                         <input type="text" name="name" class="form-control" placeholder="Full Name Here" required>
