@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ZipCodeController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\TownController as AdminTownController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 
 // ─── Frontend ────────────────────────────────────────────────────────────────
 
@@ -61,6 +62,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::resource('posts', AdminPostController::class)->except(['show']);
     Route::resource('towns', AdminTownController::class)->except(['show']);
     Route::resource('faqs', FaqController::class)->except(['show']);
+    Route::resource('reviews', AdminReviewController::class)->except(['show']);
     Route::patch('brands/{brand}/toggle', [BrandController::class, 'toggle'])->name('brands.toggle');
     Route::resource('brands', BrandController::class)->except(['show']);
     Route::post('zipcodes/bulk-toggle', [ZipCodeController::class, 'bulkToggle'])->name('zipcodes.bulk-toggle');

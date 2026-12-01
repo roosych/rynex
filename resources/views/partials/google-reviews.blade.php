@@ -1,29 +1,66 @@
-{{-- Visible Google rating (numbers live in Admin → Settings → Local SEO). Not marked up as
-     AggregateRating on purpose: self-serving reviews are not eligible for rich results. --}}
-<div class="our-google-reviews" style="padding:80px 0;">
+{{-- Real Google reviews (Admin → Reviews) in the theme's testimonial slider, plus the live rating
+     from Admin → Settings → Local SEO. No AggregateRating/Review markup on purpose: reviews of a
+     business shown on its own site are not eligible for review rich results. --}}
+@php $siteReviews = \App\Models\Review::visible()->get(); @endphp
+<div class="our-testimonials google-reviews">
     <div class="container">
         <div class="row section-row">
             <div class="col-lg-12">
-                <div class="section-title section-title-center">
+                <div class="section-title">
                     <span class="section-eyebrow wow fadeInUp">Google reviews</span>
-                    <h2 class="text-anime-style-3" data-cursor="-opaque">What customers say on Google</h2>
+                    <h2 class="text-anime-style-3" data-cursor="-opaque">What our customers say about us</h2>
+                </div>
+                <div class="google-rating-summary wow fadeInUp" data-wow-delay="0.2s">
+                    <i class="fa-brands fa-google" aria-hidden="true"></i>
+                    <span class="google-rating-score">{{ $localSettings->google_rating }}</span>
+                    <span class="google-rating-stars" aria-hidden="true">@for ($i = 0; $i < 5; $i++)<i class="fa-solid fa-star"></i>@endfor</span>
+                    <span class="google-rating-count">{{ $localSettings->google_review_count }} reviews on Google</span>
                 </div>
             </div>
         </div>
-        <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <div class="google-reviews-box wow fadeInUp">
-                    <i class="fa-brands fa-google" style="font-size:2.6rem;color:#4285F4;" aria-hidden="true"></i>
-                    <div>
-                        <div class="gr-score">{{ $localSettings->google_rating }}</div>
-                        <div class="gr-stars" aria-label="{{ $localSettings->google_rating }} out of 5 stars">
-                            @for ($i = 0; $i < 5; $i++)<i class="fa-solid fa-star" aria-hidden="true"></i>@endfor
+
+        @if ($siteReviews->isNotEmpty())
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="testimonial-slider">
+                    <div class="swiper">
+                        <div class="swiper-wrapper" data-cursor-text="Drag">
+                            @foreach ($siteReviews as $review)
+                            <div class="swiper-slide">
+                                <div class="testimonial-item">
+                                    <div class="testimonial-quote"><img src="/template/images/testimonial-quote.svg" alt="" width="60" height="60" loading="lazy"></div>
+                                    <div class="testimonial-body">
+                                        <div class="testimonial-rating" aria-label="{{ $review->rating }} out of 5 stars">
+                                            @for ($i = 0; $i < $review->rating; $i++)<i class="fa-solid fa-star" aria-hidden="true"></i>@endfor
+                                        </div>
+                                        <div class="testimonial-content">
+                                            <p>{{ $review->body }}</p>
+                                        </div>
+                                        <div class="author-info">
+                                            <div class="author-image">
+                                                <span class="author-initial" aria-hidden="true">{{ $review->initial() }}</span>
+                                            </div>
+                                            <div class="author-content">
+                                                <h3>{{ $review->author_name }}</h3>
+                                                <p>{{ $review->service_label ? $review->service_label . ' · ' : '' }}{{ $review->source }} review</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @endforeach
                         </div>
+                        <div class="testimonial-pagination"></div>
                     </div>
-                    <div>
-                        <p><strong>Google Reviews — {{ $localSettings->google_rating }} from {{ $localSettings->google_review_count }} reviews</strong></p>
-                        <p><a href="{{ $localSettings->google_maps_url }}" target="_blank" rel="noopener">Read our reviews on Google Maps →</a></p>
-                    </div>
+                </div>
+            </div>
+        </div>
+        @endif
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="google-reviews-cta wow fadeInUp">
+                    <a href="{{ $localSettings->google_maps_url }}" class="btn-default" target="_blank" rel="noopener">Read all {{ $localSettings->google_review_count }} reviews on Google</a>
                 </div>
             </div>
         </div>

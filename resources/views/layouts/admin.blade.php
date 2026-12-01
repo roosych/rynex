@@ -289,6 +289,11 @@
 
         <div class="admin-nav-section">Manage</div>
         <ul>
+            <li class="{{ Request::routeIs('admin.reviews*') ? 'active' : '' }}">
+                <a href="{{ route('admin.reviews.index') }}">
+                    <i class="fa-solid fa-star"></i> Reviews
+                </a>
+            </li>
             <li class="{{ Request::routeIs('admin.faqs*') ? 'active' : '' }}">
                 <a href="{{ route('admin.faqs.index') }}">
                     <i class="fa-solid fa-circle-question"></i> FAQs
