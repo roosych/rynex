@@ -150,7 +150,7 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                                     <ul>
                                         <li>Licensed & insured technicians</li>
                                         <li>All major brands and models covered</li>
-                                        <li>Trusted by thousands of homeowners</li>
+                                        <li>Rated {{ $localSettings->google_rating }} on Google by {{ $localSettings->google_review_count }} customers</li>
                                     </ul>
                                 </div>
                                 <div class="about-body-footer wow fadeInUp" data-wow-delay="0.6s">
@@ -161,24 +161,7 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                     </div>
                 </div>
                 <div class="col-lg-12">
-                    <div class="about-counter-list">
-                        <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-1.svg" alt="" width="40" height="40" loading="lazy"></div>
-                            <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->satisfaction_rate }}</span>%</h2><p>{{ $aboutSettings->satisfaction_rate_label }}</p></div>
-                        </div>
-                        <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-2.svg" alt="" width="40" height="40" loading="lazy"></div>
-                            <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->years_experience }}</span>+</h2><p>{{ $aboutSettings->years_experience_label }}</p></div>
-                        </div>
-                        <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-3.svg" alt="" width="40" height="40" loading="lazy"></div>
-                            <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->appliances_repaired }}</span>+</h2><p>{{ $aboutSettings->appliances_repaired_label }}</p></div>
-                        </div>
-                        <div class="about-counter-item">
-                            <div class="icon-box"><img src="/template/images/icon-about-counter-4.svg" alt="" width="40" height="40" loading="lazy"></div>
-                            <div class="about-counter-content"><h2><span class="counter">{{ $aboutSettings->cities_served }}</span>+</h2><p>{{ $aboutSettings->cities_served_label }}</p></div>
-                        </div>
-                    </div>
+                    @include('partials.about-counters')
                 </div>
             </div>
         </div>
@@ -324,7 +307,7 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                                 <li>Licensed Technicians</li>
                                 <li>Same-Day Visits</li>
                                 <li>Upfront Pricing</li>
-                                <li>Warranty on Parts</li>
+                                <li>Parts &amp; Labor Warranty</li>
                                 <li>All Major Brands</li>
                                 <li>In-Home Service</li>
                             </ul>
@@ -598,7 +581,6 @@ $faqSchema = \Spatie\SchemaOrg\Schema::fAQPage()->mainEntity(
                                             <option value="dryer_repair">Dryer Repair</option>
                                             <option value="dishwasher_repair">Dishwasher Repair</option>
                                             <option value="oven_stove_repair">Oven & Stove Repair</option>
-                                            <option value="ac_hvac_repair">AC / HVAC Repair</option>
                                             <option value="other">Other Appliance</option>
                                         </select>
                                     </div>

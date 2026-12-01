@@ -48,12 +48,9 @@
             <div class="admin-card">
                 <div class="admin-card-header"><h2>Counters</h2></div>
                 <div class="admin-card-body">
+                    <p style="color:#6b7280;font-size:.9rem;">Google rating, review count and number of towns are shown automatically from Settings → Local SEO. Only enter numbers you can prove.</p>
                     @foreach ([
-                        ['technicians',         'Certified Technicians'],
-                        ['satisfaction_rate',   'Customer Satisfaction Rate (%)'],
-                        ['years_experience',    'Years of Experience'],
                         ['appliances_repaired', 'Appliances Repaired'],
-                        ['cities_served',       'Cities & Zip Codes Served'],
                     ] as [$key, $label])
                     @php $labelKey = $key . '_label'; @endphp
                     <div class="mb-4">

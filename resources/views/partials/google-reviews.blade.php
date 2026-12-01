@@ -1,7 +1,13 @@
 {{-- Real Google reviews (Admin → Reviews) in the theme's testimonial slider, plus the live rating
      from Admin → Settings → Local SEO. No AggregateRating/Review markup on purpose: reviews of a
      business shown on its own site are not eligible for review rich results. --}}
-@php $siteReviews = \App\Models\Review::visible()->get(); @endphp
+@php
+    $siteReviews = \App\Models\Review::visible()->get();
+    // On a town page, reviews from that town come first.
+    if (! empty($reviewTown)) {
+        $siteReviews = $siteReviews->sortBy(fn ($r) => $r->town === $reviewTown ? 0 : 1)->values();
+    }
+@endphp
 <div class="our-testimonials google-reviews">
     <div class="container">
         <div class="row section-row">
@@ -42,7 +48,7 @@
                                             </div>
                                             <div class="author-content">
                                                 <h3>{{ $review->author_name }}</h3>
-                                                <p>{{ $review->service_label ? $review->service_label . ' · ' : '' }}{{ $review->source }} review</p>
+                                                <p>{{ collect([$review->service_label, $review->town ? $review->town . ', IL' : null])->filter()->implode(' · ') }}{{ ($review->service_label || $review->town) ? ' · ' : '' }}{{ $review->source }} review</p>
                                             </div>
                                         </div>
                                     </div>

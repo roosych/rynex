@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Review extends Model
 {
-    protected $fillable = ['author_name', 'body', 'service_label', 'rating', 'source', 'sort_order', 'is_active'];
+    protected $fillable = ['author_name', 'body', 'service_label', 'town', 'rating', 'source', 'sort_order', 'is_active'];
 
     protected $casts = ['is_active' => 'boolean', 'rating' => 'integer'];
 

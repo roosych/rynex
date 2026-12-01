@@ -9,8 +9,8 @@ class BenefitsSettings extends Settings
     public string $heading     = 'No Gimmicks. No Surprises. Just Great Repairs.';
     public string $description = "Here's exactly what you get every time you call us — from the first ring to the final fix.";
 
-    public string $b1_title = 'certified technicians';
-    public string $b1_desc  = 'Factory-trained on all major brands — Samsung, GE, LG, Whirlpool, and more';
+    public string $b1_title = 'licensed technicians';
+    public string $b1_desc  = 'Licensed and insured, with hands-on experience across all major brands';
 
     public string $b2_title = 'same-day service';
     public string $b2_desc  = 'We often arrive the same day you call — no long waits or multi-day scheduling';

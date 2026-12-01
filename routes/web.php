@@ -31,6 +31,9 @@ Route::get('/services', [ServiceController::class, 'index'])->name('services.ind
 Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+// Retired posts → closest live guide (they were indexed before the blog was reworked).
+Route::permanentRedirect('/blog/refrigerator-signs-breakdown', '/blog/why-is-my-refrigerator-not-cooling');
+Route::permanentRedirect('/blog/washer-shaking-what-it-means', '/blog/how-to-tell-if-washing-machine-is-broken');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('/book-service', [BookingController::class, 'index'])->name('booking');

@@ -10,8 +10,8 @@ class ProcessSettings extends Settings
     public string $why_description     = 'We show up when we say we will, fix it right the first time, and stand behind every repair. Simple as that.';
     public string $why_feature_1_title = 'Same-day service, most of the time';
     public string $why_feature_1_body  = "We know a broken appliance can't wait. In most cases, we arrive the same day you call — no long waits or vague windows.";
-    public string $why_feature_2_title = 'Certified, experienced technicians';
-    public string $why_feature_2_body  = 'Our techs are trained on all major brands — Samsung, LG, Whirlpool, GE, Bosch, and more. We get it right the first time.';
+    public string $why_feature_2_title = 'Licensed, experienced technicians';
+    public string $why_feature_2_body  = 'Our techs work on all major brands — Whirlpool, LG, GE, Bosch, KitchenAid and more — and carry common parts on the van.';
 
     public string $process_heading     = 'Honest repairs done right — every single time';
     public string $process_description = "No upselling. No surprise fees. Just fast, quality work we stand behind.";

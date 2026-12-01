@@ -34,6 +34,16 @@
                                    value="{{ old('service_label', $review->service_label) }}" maxlength="255" placeholder="Refrigerator Repair">
                             <div class="admin-form-hint">Подпись под именем. Можно оставить пустым.</div>
                         </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="admin-form-label" for="town">Town</label>
+                            <select id="town" name="town" class="form-control">
+                                <option value="">— not specified —</option>
+                                @foreach (app(\App\Settings\LocalSettings::class)->towns() as $t)
+                                <option value="{{ $t }}" @selected(old('town', $review->town) === $t)>{{ $t }}</option>
+                                @endforeach
+                            </select>
+                            <div class="admin-form-hint">Только если точно знаете город клиента. На странице этого города отзыв покажется первым и с подписью города.</div>
+                        </div>
                     </div>
                     <div class="mb-2">
                         <label class="admin-form-label" for="body">Review text <span style="color:#e63946;">*</span></label>

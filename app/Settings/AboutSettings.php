@@ -14,7 +14,7 @@ class AboutSettings extends Settings
     public int    $appliances_repaired = 5000;
     public int    $cities_served       = 50;
 
-    public string $technicians_label         = 'Certified technicians';
+    public string $technicians_label         = 'Licensed technicians';
     public string $satisfaction_rate_label   = 'customer satisfaction rate';
     public string $years_experience_label    = 'years of experience';
     public string $appliances_repaired_label = 'appliances repaired';

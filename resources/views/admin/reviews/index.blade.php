@@ -27,7 +27,7 @@
                 @foreach ($reviews as $review)
                 <tr>
                     <td style="color:#9ca3af;">{{ $review->id }}</td>
-                    <td><strong>{{ $review->author_name }}</strong><br><span style="font-size:0.78rem;color:#9ca3af;">{{ $review->source }} · {{ $review->rating }}★ @if($review->service_label)· {{ $review->service_label }}@endif</span></td>
+                    <td><strong>{{ $review->author_name }}</strong><br><span style="font-size:0.78rem;color:#9ca3af;">{{ $review->source }} · {{ $review->rating }}★ @if($review->service_label)· {{ $review->service_label }}@endif @if($review->town)· {{ $review->town }}@endif</span></td>
                     <td style="max-width:420px;">{{ Str::limit($review->body, 110) }}</td>
                     <td>
                         <span class="badge-status {{ $review->is_active ? 'badge-active' : 'badge-inactive' }}">{{ $review->is_active ? 'Active' : 'Hidden' }}</span>

@@ -117,7 +117,7 @@
         </div>
     </div>
 
-    @include('partials.google-reviews')
+    @include('partials.google-reviews', ['reviewTown' => $town->name])
 
     @include('partials.ticker')
 

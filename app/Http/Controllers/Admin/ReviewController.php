@@ -52,6 +52,7 @@ class ReviewController extends Controller
             'author_name'   => 'required|string|max:255',
             'body'          => 'required|string|max:3000',
             'service_label' => 'nullable|string|max:255',
+            'town'          => 'nullable|string|max:255',
             'rating'        => 'required|integer|min:1|max:5',
             'source'        => 'required|string|max:50',
             'sort_order'    => 'nullable|integer|min:0',
