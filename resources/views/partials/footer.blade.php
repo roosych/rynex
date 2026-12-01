@@ -68,7 +68,13 @@
                         <li><a href="{{ route('blog.index') }}">Blog</a></li>
                         <li><a href="{{ route('privacy') }}">Privacy Policy</a></li>
                     </ul>
-                    @php $footerTowns = array_filter(\App\Support\LocalSeo::townLinks(), fn ($t) => $t['url']); @endphp
+                    @php
+                        // Closest towns only (Admin → Town Pages sort order); the full list lives on the home page.
+                        $footerTowns = \Illuminate\Support\Facades\Schema::hasTable('towns')
+                            ? \App\Models\Town::where('is_active', true)->orderBy('sort_order')->limit(6)->get()
+                                ->map(fn ($t) => ['name' => $t->name, 'url' => route('towns.show', $t->slug)])->all()
+                            : [];
+                    @endphp
                     @if ($footerTowns)
                     <h3 style="margin-top:24px;">areas we serve</h3>
                     <ul>
